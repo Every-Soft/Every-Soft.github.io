@@ -192,6 +192,19 @@
   .feedback-note,.feedback-empty{color:var(--muted);line-height:1.6;font-size:15px;margin:14px 0 0}
   .feedback-empty{margin-top:10px}
 
+
+  .partners{
+    text-align:center;margin-top:22px;padding:10px 16px;border-radius:999px;
+    border:1px solid rgba(251,191,36,.28);
+    background:rgba(251,191,36,.05);
+    color:var(--muted);font-size:13.5px;line-height:1.5;
+    display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;align-items:center;
+  }
+  .partners-title{font-weight:800;color:var(--text);opacity:.85}
+  .partners-badge{color:var(--orange2);font-weight:700}
+  .partners-sep{opacity:.5}
+  .partners-names{opacity:.9}
+
   .donate{
     text-align:center;margin-top:34px;padding:30px 22px;border-radius:20px;
     border:1px solid rgba(245,158,11,.45);
@@ -306,6 +319,15 @@
             data-i18n="feedbackSend"
             data-goatcounter-click="feedback-send" data-goatcounter-title="Send feedback idea">💡 Idee senden</button>
     <p class="feedback-note" data-i18n="feedbackNote">Ehrlich gesagt: Senden öffnet GitHub, wo deine Idee als Eintrag angelegt wird. Dafür brauchst du ein kostenloses GitHub-Konto.</p>
+  </section>
+
+
+  <section class="partners" aria-label="Partnerships">
+    <span class="partners-title" data-i18n="partnersTitle">🤝 Partnerships</span>
+    <span class="partners-sep" aria-hidden="true">·</span>
+    <span class="partners-badge" data-i18n="partnersBadge">Kommt bald</span>
+    <span class="partners-sep" aria-hidden="true">—</span>
+    <span class="partners-names" data-i18n="partnersText">Every-Soft × Minerva Media × Future Structures Investments</span>
   </section>
 
   <section class="donate">
@@ -463,6 +485,7 @@ const I18N = {
       install:"📲 Add Every-Soft to my home screen",
       installHero:"📲 Install as app",installHeroSub:"One tap – and Every-Soft sits on your home screen like an app.",download:"Download",close:"Close",installed:"✅ Every-Soft is installed",installIosHint:"On iPhone/iPad: tap Share at the bottom, then “Add to Home Screen”. Then Every-Soft sits on your home screen like an app.",installMenuHint:"Open your browser menu and choose “Install app” or “Add to Home screen”. Then Every-Soft sits on your home screen like an app.",downloadTitle:"📲 {name} on your home screen",downloadHint:"{name} opens in your browser. There, open the browser menu and choose “Install app” or “Add to Home screen” – then {name} sits on your home screen like an app. No file is downloaded.",downloadIosHint:"{name} opens in your browser. There, tap Share, then “Add to Home Screen” – then {name} sits on your home screen like an app. No file is downloaded.",downloadOpen:"Open {name} now",
       feedbackTitle:"💡 Your idea",feedbackIntro:"Do you have an idea for a new my… tool, or an improvement for an existing app? Write it here – we are happy about every idea.",feedbackPlaceholder:"For example: my… – or: In myNotes I would love it if …",feedbackSend:"💡 Send idea",feedbackNote:"Honestly: sending opens GitHub, where your idea is created as an entry. You need a free GitHub account for that.",feedbackEmpty:"Write your idea in the field first, then you can send it.",
+      partnersTitle:"🤝 Partnerships",partnersBadge:"Coming soon",partnersText:"Every-Soft × Minerva Media × Future Structures Investments",
       donateTitle:"☕ Like a tool?",
       donateText:"Every-Soft is free and stays free. If a little helper made your day easier, a small donation keeps the stone rolling – only if you like, never a must.",
       donateBtn:"Donate via PayPal",footerFree:"Free little tools for everyone",footerMit:"Open source (MIT)"},
@@ -480,6 +503,7 @@ const I18N = {
       install:"📲 Every-Soft auf meinen Startbildschirm",
       installHero:"📲 Als App installieren",installHeroSub:"Ein Tipp – und Every-Soft liegt wie eine App auf deinem Startbildschirm.",download:"Download",close:"Schließen",installed:"✅ Every-Soft ist installiert",installIosHint:"Auf iPhone/iPad: unten auf Teilen tippen, dann „Zum Home-Bildschirm“. Dann liegt Every-Soft wie eine App auf deinem Startbildschirm.",installMenuHint:"Öffne dein Browser-Menü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“. Dann liegt Every-Soft wie eine App auf deinem Startbildschirm.",downloadTitle:"📲 {name} auf deinen Startbildschirm",downloadHint:"{name} öffnet sich in deinem Browser. Öffne dort das Browser-Menü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“ – dann liegt {name} wie eine App auf deinem Startbildschirm. Es wird keine Datei heruntergeladen.",downloadIosHint:"{name} öffnet sich in deinem Browser. Tippe dort auf Teilen, dann auf „Zum Home-Bildschirm“ – dann liegt {name} wie eine App auf deinem Startbildschirm. Es wird keine Datei heruntergeladen.",downloadOpen:"{name} jetzt öffnen",
       feedbackTitle:"💡 Deine Idee",feedbackIntro:"Hast du eine Idee für ein neues my…-Tool oder eine Verbesserung für eine bestehende App? Schreib sie hier auf – wir freuen uns über jeden Einfall.",feedbackPlaceholder:"Zum Beispiel: my… – oder: Bei myNotes würde ich mir wünschen, dass …",feedbackSend:"💡 Idee senden",feedbackNote:"Ehrlich gesagt: Senden öffnet GitHub, wo deine Idee als Eintrag angelegt wird. Dafür brauchst du ein kostenloses GitHub-Konto.",feedbackEmpty:"Schreib erst deine Idee ins Feld, dann kannst du sie senden.",
+      partnersTitle:"🤝 Partnerships",partnersBadge:"Kommt bald",partnersText:"Every-Soft × Minerva Media × Future Structures Investments",
       donateTitle:"☕ Gefällt dir ein Tool?",
       donateText:"Every-Soft ist kostenlos und bleibt es. Wenn ein kleiner Helfer deinen Tag leichter gemacht hat, hält eine kleine Spende den Stein am Rollen – nur wenn du magst, niemals ein Muss.",
       donateBtn:"Über PayPal spenden",footerFree:"Kostenlose kleine Tools für alle",footerMit:"Open Source (MIT)"},
@@ -497,6 +521,7 @@ const I18N = {
       install:"📲 Añadir Every-Soft a mi pantalla de inicio",
       installHero:"📲 Instalar como app",installHeroSub:"Un toque y Every-Soft estará en tu pantalla de inicio como una app.",download:"Descargar",close:"Cerrar",installed:"✅ Every-Soft está instalado",installIosHint:"En iPhone/iPad: toca Compartir abajo y luego «Añadir a pantalla de inicio». Así Every-Soft estará en tu pantalla de inicio como una app.",installMenuHint:"Abre el menú de tu navegador y elige «Instalar app» o «Añadir a pantalla de inicio». Así Every-Soft estará en tu pantalla de inicio como una app.",downloadTitle:"📲 {name} en tu pantalla de inicio",downloadHint:"{name} se abre en tu navegador. Allí, abre el menú del navegador y elige «Instalar app» o «Añadir a pantalla de inicio»: así {name} estará en tu pantalla de inicio como una app. No se descarga ningún archivo.",downloadIosHint:"{name} se abre en tu navegador. Allí, toca Compartir y luego «Añadir a pantalla de inicio»: así {name} estará en tu pantalla de inicio como una app. No se descarga ningún archivo.",downloadOpen:"Abrir {name} ahora",
       feedbackTitle:"💡 Tu idea",feedbackIntro:"¿Tienes una idea para una nueva herramienta my… o una mejora para una app existente? Escríbela aquí: nos alegra cada idea.",feedbackPlaceholder:"Por ejemplo: my… – o: En myNotes me gustaría que …",feedbackSend:"💡 Enviar idea",feedbackNote:"Con honestidad: al enviar se abre GitHub, donde tu idea se crea como una entrada. Para eso necesitas una cuenta gratuita de GitHub.",feedbackEmpty:"Escribe primero tu idea en el campo y luego podrás enviarla.",
+      partnersTitle:"🤝 Alianzas",partnersBadge:"Muy pronto",partnersText:"Every-Soft × Minerva Media × Future Structures Investments",
       donateTitle:"☕ ¿Te gusta una herramienta?",
       donateText:"Every-Soft es gratis y seguirá siéndolo. Si un pequeño ayudante te hizo el día más fácil, una pequeña donación mantiene la piedra rodando: solo si quieres, nunca una obligación.",
       donateBtn:"Donar con PayPal",footerFree:"Pequeñas herramientas gratuitas para todos",footerMit:"Código abierto (MIT)"},
@@ -514,6 +539,7 @@ const I18N = {
       install:"📲 Ajouter Every-Soft à mon écran d'accueil",
       installHero:"📲 Installer comme application",installHeroSub:"Un toucher – et Every-Soft est sur ton écran d'accueil comme une application.",download:"Télécharger",close:"Fermer",installed:"✅ Every-Soft est installé",installIosHint:"Sur iPhone/iPad : touche Partager en bas, puis « Sur l'écran d'accueil ». Every-Soft sera alors sur ton écran d'accueil comme une application.",installMenuHint:"Ouvre le menu de ton navigateur et choisis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Every-Soft sera alors sur ton écran d'accueil comme une application.",downloadTitle:"📲 {name} sur ton écran d'accueil",downloadHint:"{name} s'ouvre dans ton navigateur. Là, ouvre le menu du navigateur et choisis « Installer l'application » ou « Ajouter à l'écran d'accueil » : {name} sera alors sur ton écran d'accueil comme une application. Aucun fichier n'est téléchargé.",downloadIosHint:"{name} s'ouvre dans ton navigateur. Là, touche Partager, puis « Sur l'écran d'accueil » : {name} sera alors sur ton écran d'accueil comme une application. Aucun fichier n'est téléchargé.",downloadOpen:"Ouvrir {name} maintenant",
       feedbackTitle:"💡 Ton idée",feedbackIntro:"Tu as une idée pour un nouvel outil my… ou une amélioration pour une application existante ? Écris-la ici – chaque idée nous fait plaisir.",feedbackPlaceholder:"Par exemple : my… – ou : Dans myNotes, j'aimerais que …",feedbackSend:"💡 Envoyer l'idée",feedbackNote:"En toute honnêteté : l'envoi ouvre GitHub, où ton idée est créée comme une entrée. Il te faut un compte GitHub gratuit pour cela.",feedbackEmpty:"Écris d'abord ton idée dans le champ, ensuite tu pourras l'envoyer.",
+      partnersTitle:"🤝 Partenariats",partnersBadge:"Bientôt",partnersText:"Every-Soft × Minerva Media × Future Structures Investments",
       donateTitle:"☕ Un outil te plaît ?",
       donateText:"Every-Soft est gratuit et le restera. Si un petit aide t'a facilité la journée, un petit don fait continuer la pierre – seulement si tu veux, jamais une obligation.",
       donateBtn:"Faire un don via PayPal",footerFree:"De petits outils gratuits pour tout le monde",footerMit:"Open source (MIT)"},
@@ -531,6 +557,7 @@ const I18N = {
       install:"📲 Aggiungi Every-Soft alla mia schermata home",
       installHero:"📲 Installa come app",installHeroSub:"Un tocco e Every-Soft sarà sulla tua schermata home come un’app.",download:"Scarica",close:"Chiudi",installed:"✅ Every-Soft è installato",installIosHint:"Su iPhone/iPad: tocca Condividi in basso, poi «Aggiungi alla schermata Home». Così Every-Soft sarà sulla tua schermata home come un’app.",installMenuHint:"Apri il menu del browser e scegli «Installa app» o «Aggiungi a schermata Home». Così Every-Soft sarà sulla tua schermata home come un’app.",downloadTitle:"📲 {name} sulla tua schermata home",downloadHint:"{name} si apre nel tuo browser. Lì, apri il menu del browser e scegli «Installa app» o «Aggiungi a schermata Home»: così {name} sarà sulla tua schermata home come un’app. Non viene scaricato nessun file.",downloadIosHint:"{name} si apre nel tuo browser. Lì, tocca Condividi, poi «Aggiungi alla schermata Home»: così {name} sarà sulla tua schermata home come un’app. Non viene scaricato nessun file.",downloadOpen:"Apri {name} ora",
       feedbackTitle:"💡 La tua idea",feedbackIntro:"Hai un'idea per un nuovo strumento my… o un miglioramento per un'app esistente? Scrivila qui: ogni idea ci fa piacere.",feedbackPlaceholder:"Ad esempio: my… – oppure: In myNotes vorrei che …",feedbackSend:"💡 Invia idea",feedbackNote:"Onestamente: l'invio apre GitHub, dove la tua idea viene creata come voce. Per questo serve un account GitHub gratuito.",feedbackEmpty:"Scrivi prima la tua idea nel campo, poi potrai inviarla.",
+      partnersTitle:"🤝 Partnership",partnersBadge:"In arrivo",partnersText:"Every-Soft × Minerva Media × Future Structures Investments",
       donateTitle:"☕ Ti piace uno strumento?",
       donateText:"Every-Soft è gratuito e resterà gratuito. Se un piccolo aiutante ti ha reso la giornata più facile, una piccola donazione tiene la pietra in movimento – solo se vuoi, mai un obbligo.",
       donateBtn:"Dona con PayPal",footerFree:"Piccoli strumenti gratuiti per tutti",footerMit:"Open source (MIT)"},
@@ -548,6 +575,7 @@ const I18N = {
       install:"📲 把 Every-Soft 添加到我的主屏幕",
       installHero:"📲 安装为应用",installHeroSub:"点一下，Every-Soft 就会像应用一样出现在你的主屏幕上。",download:"下载",close:"关闭",installed:"✅ Every-Soft 已安装",installIosHint:"在 iPhone/iPad 上：点底部的“分享”，然后点“添加到主屏幕”。这样 Every-Soft 就会像应用一样出现在你的主屏幕上。",installMenuHint:"打开浏览器菜单，选择“安装应用”或“添加到主屏幕”。这样 Every-Soft 就会像应用一样出现在你的主屏幕上。",downloadTitle:"📲 把 {name} 放到主屏幕",downloadHint:"{name} 会在你的浏览器中打开。在那里打开浏览器菜单，选择“安装应用”或“添加到主屏幕”——这样 {name} 就会像应用一样出现在你的主屏幕上。不会下载任何文件。",downloadIosHint:"{name} 会在你的浏览器中打开。在那里点“分享”，然后点“添加到主屏幕”——这样 {name} 就会像应用一样出现在你的主屏幕上。不会下载任何文件。",downloadOpen:"现在打开 {name}",
       feedbackTitle:"💡 你的想法",feedbackIntro:"你有新的 my… 工具想法，或者对现有应用的改进建议吗？写在这里吧——我们很高兴收到每一个想法。",feedbackPlaceholder:"例如：my…——或者：在 myNotes 里，我希望……",feedbackSend:"💡 发送想法",feedbackNote:"实话实说：发送会打开 GitHub，你的想法会在那里创建为一条记录。为此你需要一个免费的 GitHub 账号。",feedbackEmpty:"先把你的想法写进框里，然后就可以发送了。",
+      partnersTitle:"🤝 合作伙伴",partnersBadge:"即将推出",partnersText:"Every-Soft × Minerva Media × Future Structures Investments",
       donateTitle:"☕ 喜欢某个工具吗？",
       donateText:"Every-Soft 是免费的，也会一直免费。如果某个小帮手让你的日子轻松了一点，一点小捐赠能让石头继续滚动——完全自愿，绝不强求。",
       donateBtn:"通过 PayPal 捐赠",footerFree:"为所有人准备的免费小工具",footerMit:"开源（MIT）"},
@@ -565,6 +593,7 @@ const I18N = {
       install:"📲 Every-Soft को मेरी होम स्क्रीन पर जोड़ें",
       installHero:"📲 ऐप के रूप में इंस्टॉल करें",installHeroSub:"एक छुअन — और Every-Soft आपकी होम स्क्रीन पर ऐप की तरह रहेगा।",download:"डाउनलोड",close:"बंद करें",installed:"✅ Every-Soft इंस्टॉल हो गया",installIosHint:"iPhone/iPad पर: नीचे शेयर दबाएं, फिर «होम स्क्रीन पर जोड़ें»। फिर Every-Soft आपकी होम स्क्रीन पर ऐप की तरह रहेगा।",installMenuHint:"अपने ब्राउज़र का मेनू खोलें और «ऐप इंस्टॉल करें» या «होम स्क्रीन पर जोड़ें» चुनें। फिर Every-Soft आपकी होम स्क्रीन पर ऐप की तरह रहेगा।",downloadTitle:"📲 {name} आपकी होम स्क्रीन पर",downloadHint:"{name} आपके ब्राउज़र में खुलेगा। वहाँ ब्राउज़र मेनू खोलें और «ऐप इंस्टॉल करें» या «होम स्क्रीन पर जोड़ें» चुनें — फिर {name} आपकी होम स्क्रीन पर ऐप की तरह रहेगा। कोई फ़ाइल डाउनलोड नहीं होती।",downloadIosHint:"{name} आपके ब्राउज़र में खुलेगा। वहाँ शेयर दबाएं, फिर «होम स्क्रीन पर जोड़ें» — फिर {name} आपकी होम स्क्रीन पर ऐप की तरह रहेगा। कोई फ़ाइल डाउनलोड नहीं होती।",downloadOpen:"{name} अभी खोलें",
       feedbackTitle:"💡 आपका विचार",feedbackIntro:"क्या आपके पास नए my… टूल का विचार है, या मौजूदा ऐप में सुधार का सुझाव? यहाँ लिखें — हर विचार का स्वागत है।",feedbackPlaceholder:"उदाहरण के लिए: my… — या: myNotes में मैं चाहूँगा कि …",feedbackSend:"💡 विचार भेजें",feedbackNote:"ईमानदारी से: भेजने पर GitHub खुलेगा, जहाँ आपका विचार एक प्रविष्टि के रूप में बनाया जाएगा। इसके लिए आपको मुफ़्त GitHub खाता चाहिए।",feedbackEmpty:"पहले अपना विचार ख़ाने में लिखें, फिर आप उसे भेज सकते हैं।",
+      partnersTitle:"🤝 साझेदारियाँ",partnersBadge:"जल्द आ रहा है",partnersText:"Every-Soft × Minerva Media × Future Structures Investments",
       donateTitle:"☕ कोई टूल पसंद आया?",
       donateText:"Every-Soft मुफ़्त है और मुफ़्त रहेगा। यदि किसी छोटे सहायक ने आपका दिन आसान बनाया, तो छोटा दान पत्थर को आगे बढ़ाता है — केवल यदि आप चाहें, कभी मजबूरी नहीं।",
       donateBtn:"PayPal से दान करें",footerFree:"सबके लिए मुफ़्त छोटे टूल",footerMit:"ओपन सोर्स (MIT)"},
@@ -582,6 +611,7 @@ const I18N = {
       install:"📲 Добавить Every-Soft на главный экран",
       installHero:"📲 Установить как приложение",installHeroSub:"Одно нажатие — и Every-Soft будет на главном экране как приложение.",download:"Скачать",close:"Закрыть",installed:"✅ Every-Soft установлено",installIosHint:"На iPhone/iPad: нажмите «Поделиться» внизу, затем «На экран „Домой“». Тогда Every-Soft будет на главном экране как приложение.",installMenuHint:"Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран». Тогда Every-Soft будет на главном экране как приложение.",downloadTitle:"📲 {name} на главный экран",downloadHint:"{name} откроется в вашем браузере. Там откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран» — тогда {name} будет на главном экране как приложение. Никакой файл не скачивается.",downloadIosHint:"{name} откроется в вашем браузере. Там нажмите «Поделиться», затем «На экран „Домой“» — тогда {name} будет на главном экране как приложение. Никакой файл не скачивается.",downloadOpen:"Открыть {name} сейчас",
       feedbackTitle:"💡 Ваша идея",feedbackIntro:"Есть идея нового инструмента my… или улучшение для существующего приложения? Напишите здесь — мы рады каждой идее.",feedbackPlaceholder:"Например: my… — или: В myNotes я бы хотел, чтобы …",feedbackSend:"💡 Отправить идею",feedbackNote:"Честно: отправка открывает GitHub, где ваша идея создаётся как запись. Для этого нужен бесплатный аккаунт GitHub.",feedbackEmpty:"Сначала напишите идею в поле, затем её можно отправить.",
+      partnersTitle:"🤝 Партнёрства",partnersBadge:"Скоро",partnersText:"Every-Soft × Minerva Media × Future Structures Investments",
       donateTitle:"☕ Понравился инструмент?",
       donateText:"Every-Soft бесплатен и останется бесплатным. Если маленький помощник облегчил ваш день, небольшое пожертвование поможет камню катиться дальше — только если хотите, никогда по обязанности.",
       donateBtn:"Пожертвовать через PayPal",footerFree:"Бесплатные маленькие инструменты для всех",footerMit:"Открытый исходный код (MIT)"}
