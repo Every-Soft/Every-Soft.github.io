@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -480,15 +480,11 @@ const I18N = {
       donateBtn:"Пожертвовать через PayPal",footerFree:"Бесплатные маленькие инструменты для всех",footerMit:"Открытый исходный код (MIT)"}
 };
 
-let lang = "en";
+let lang = "de";
 try {
   const saved = localStorage.getItem("everysoft-lang");
   if (saved && I18N[saved]) lang = saved;
-  else {
-    const nav = (navigator.language || "en").slice(0,2).toLowerCase();
-    if (I18N[nav]) lang = nav;
-  }
-} catch (e) { /* localStorage unavailable: stay with English */ }
+} catch (e) { /* localStorage unavailable: stay with Deutsch */ }
 
 function esc(s){
   return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
