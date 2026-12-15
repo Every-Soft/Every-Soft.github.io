@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Every-Soft – Free little tools for everyone</title>
+<meta name="description" content="Every-Soft: free little tools for everyone. Twelve small helpers – routines, focus, notes, money, sleep, quitting and more. No account, no download, your data stays on your device. Immer den Berg hoch.">
+<link rel="canonical" href="https://every-soft.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Every-Soft">
+<meta property="og:title" content="Every-Soft – Free little tools for everyone">
+<meta property="og:description" content="Twelve small free helpers that run right in your browser. No account, no download, your data stays on your device. Immer den Berg hoch.">
+<meta property="og:url" content="https://every-soft.github.io/">
+<meta property="og:image" content="https://every-soft.github.io/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#101820">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#101820;--card:#182635;--card2:#1f3348;--text:#f2f5f7;--muted:#a9bfd4;
+    --orange:#f59e0b;--orange2:#fbbf24;--teal:#14b8a6;--teal2:#2dd4bf;--border:#2b435c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;
+  }
+  /* starfield */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 28% 42%,#cfe8ff 50%,transparent 51%),
+      radial-gradient(2px 2px at 44% 12%,#ffe9b8 50%,transparent 51%),
+      radial-gradient(1px 1px at 61% 30%,#fff 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 76% 15%,#cfe8ff 50%,transparent 51%),
+      radial-gradient(1px 1px at 88% 38%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 7% 55%,#ffe9b8 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 93% 62%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 35% 70%,#cfe8ff 50%,transparent 51%),
+      radial-gradient(1px 1px at 55% 85%,#fff 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 70% 58%,#ffe9b8 50%,transparent 51%),
+      radial-gradient(1px 1px at 18% 88%,#fff 50%,transparent 51%),
+      radial-gradient(600px 340px at 85% -60px,rgba(20,184,166,.20),transparent 70%),
+      radial-gradient(700px 400px at 8% -80px,rgba(245,158,11,.16),transparent 70%);
+  }
+  header,main,footer{position:relative;z-index:1}
+  a{color:var(--teal2)}
+  :focus-visible{outline:3px solid var(--orange2);outline-offset:2px;border-radius:6px}
+
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    max-width:1080px;margin:0 auto;padding:16px 20px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:.01em}
+  .brand img{width:40px;height:40px;border-radius:10px;display:block}
+  .brand .my{color:var(--orange2)}
+  select{
+    background:var(--card);color:var(--text);border:1px solid var(--border);
+    border-radius:10px;padding:10px 12px;font-size:15px;min-height:44px;cursor:pointer;
+  }
+
+  .hero{text-align:center;padding:34px 20px 8px;max-width:860px;margin:0 auto}
+  .hero .logo{
+    width:132px;height:132px;border-radius:30px;display:block;margin:0 auto;
+    box-shadow:0 0 0 1px var(--border),0 18px 50px rgba(0,0,0,.55),0 0 64px rgba(245,158,11,.28);
+  }
+  .hero h1{
+    margin:22px 0 6px;font-size:clamp(44px,10vw,76px);line-height:1.02;font-weight:900;letter-spacing:-.02em;
+    background:linear-gradient(92deg,var(--orange2) 10%,#fff3d6 48%,var(--teal2) 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .tagline{font-size:clamp(18px,4.4vw,24px);font-weight:700;margin:0}
+  .tagline .berg{color:var(--orange2);white-space:nowrap}
+  .subline{color:var(--muted);font-size:clamp(15px,3.8vw,18px);line-height:1.55;margin:14px auto 0;max-width:620px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 4px;padding:0;list-style:none}
+  .badges li{
+    border:1px solid var(--border);background:rgba(24,38,53,.85);color:var(--text);
+    border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;
+  }
+  .badges li::before{content:"✦ ";color:var(--orange2)}
+  .hill{display:block;width:100%;max-width:1080px;margin:10px auto -6px;height:auto}
+
+  main{max-width:1080px;margin:0 auto;padding:10px 20px 8px}
+  h2{font-size:clamp(24px,5.5vw,32px);margin:34px 0 6px;font-weight:900;letter-spacing:-.01em}
+  .section-note{color:var(--muted);margin:0 0 18px;line-height:1.55;font-size:16px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .tool{
+    background:linear-gradient(160deg,var(--card2),var(--card) 55%);
+    border:1px solid var(--border);border-radius:18px;padding:20px;
+    display:flex;flex-direction:column;gap:8px;
+    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+  }
+  .tool:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .tool .icon{
+    width:54px;height:54px;border-radius:15px;font-size:28px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(20,184,166,.22));
+    border:1px solid var(--border);
+  }
+  .tool h3{margin:4px 0 0;font-size:21px;font-weight:800}
+  .tool h3 .my{color:var(--orange2)}
+  .tool p{margin:0;color:var(--muted);line-height:1.55;font-size:15px;flex:1}
+  .tool .actions{display:flex;align-items:center;gap:14px;margin-top:10px}
+  .open{
+    flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:17px;
+    background:linear-gradient(92deg,var(--orange),var(--orange2));color:#1a1200;
+    border-radius:12px;padding:14px 16px;min-height:52px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .open:hover{filter:brightness(1.08)}
+  .gh{color:var(--muted);font-size:14px;text-decoration:none;padding:12px 2px;white-space:nowrap}
+  .gh:hover{color:var(--teal2);text-decoration:underline}
+
+  .panel{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:22px;margin-top:16px;line-height:1.6;font-size:16px;
+  }
+  .panel p{margin:0}
+  .panel p+p{margin-top:10px}
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+  .why .point{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px}
+  .why .point .icon{font-size:28px}
+  .why h3{margin:8px 0 6px;font-size:18px}
+  .why p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
+
+  .donate{
+    text-align:center;margin-top:34px;padding:30px 22px;border-radius:20px;
+    border:1px solid rgba(245,158,11,.45);
+    background:radial-gradient(520px 220px at 50% -40px,rgba(245,158,11,.20),transparent 70%),var(--card);
+  }
+  .donate h2{margin-top:0}
+  .donate p{color:var(--muted);line-height:1.6;max-width:560px;margin:0 auto 18px;font-size:16px}
+  .donate-btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:56px;
+    background:linear-gradient(92deg,var(--teal),var(--teal2));color:#04231e;
+    font-weight:900;font-size:18px;text-decoration:none;border-radius:14px;padding:15px 30px;
+  }
+  .donate-btn:hover{filter:brightness(1.08)}
+  #installBtn{
+    display:none;margin-top:14px;cursor:pointer;border:1px solid var(--teal);
+    background:transparent;color:var(--teal2);font-weight:800;font-size:16px;
+    border-radius:12px;padding:13px 22px;min-height:52px;
+  }
+  #installBtn:hover{background:rgba(20,184,166,.12)}
+
+  footer{
+    max-width:1080px;margin:0 auto;padding:34px 20px 44px;text-align:center;
+    color:var(--muted);font-size:14px;line-height:1.7;
+  }
+  footer .berg{color:var(--orange2);font-weight:700}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .tool{transition:none}
+    .tool:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="icon-192.png" alt="Every-Soft logo" width="40" height="40">
+    <span>Every<span class="my">-Soft</span></span>
+  </div>
+  <select id="lang" aria-label="Language">
+    <option value="en">English</option>
+    <option value="de">Deutsch</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="it">Italiano</option>
+    <option value="zh">中文</option>
+    <option value="hi">हिन्दी</option>
+    <option value="ru">Русский</option>
+  </select>
+</header>
+
+<section class="hero">
+  <img class="logo" src="icon-512.png" alt="Every-Soft logo – a pixel E and a little stone rolling up the hill" width="132" height="132">
+  <h1>Every-Soft</h1>
+  <p class="tagline"><span data-i18n="tagline">Free little tools for everyone.</span> <span class="berg">Immer den Berg hoch.</span></p>
+  <p class="subline" data-i18n="subline">Twelve small helpers for your day – no account, no download, no fuss. Tap one and it just runs, right here in your browser.</p>
+  <ul class="badges">
+    <li data-i18n="badgeFree">Free</li>
+    <li data-i18n="badgeAccount">No account</li>
+    <li data-i18n="badgeOffline">Works offline</li>
+    <li data-i18n="badgeData">Your data stays on your device</li>
+  </ul>
+  <svg class="hill" viewBox="0 0 1080 90" aria-hidden="true" focusable="false">
+    <path d="M0 90 L0 74 Q 300 70 560 44 Q 820 18 1080 6 L1080 90 Z" fill="#182635"/>
+    <path d="M0 74 Q 300 70 560 44 Q 820 18 1080 6" fill="none" stroke="#14b8a6" stroke-width="2.5" opacity=".65"/>
+    <circle cx="838" cy="14" r="10" fill="#f59e0b"/>
+    <circle cx="834" cy="10" r="3.5" fill="#fbbf24"/>
+  </svg>
+</section>
+
+<main>
+  <h2 data-i18n="toolsTitle">Your little helpers</h2>
+  <p class="section-note" data-i18n="toolsNote">Only the essentials, nothing more. Pick a tool, tap Open, done.</p>
+  <div class="grid" id="tools"></div>
+
+  <h2 data-i18n="whyTitle">Small tools, honestly made</h2>
+  <div class="why">
+    <div class="point">
+      <div class="icon" aria-hidden="true">🎒</div>
+      <h3 data-i18n="why1Title">Only the essentials</h3>
+      <p data-i18n="why1">Every tool does one thing well. No clutter, no menus inside menus – just the part you actually need.</p>
+    </div>
+    <div class="point">
+      <div class="icon" aria-hidden="true">🔒</div>
+      <h3 data-i18n="why2Title">Yours stays yours</h3>
+      <p data-i18n="why2">No account and no server watching you. What you enter stays on your device, in your browser.</p>
+    </div>
+    <div class="point">
+      <div class="icon" aria-hidden="true">⛰️</div>
+      <h3 data-i18n="why3Title">One step at a time</h3>
+      <p data-i18n="why3">Built piece by piece, tool by tool – and more are on the way. The stone keeps rolling uphill.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <p data-i18n="honest1">All tools are free and run right in your browser – nothing to install, no account to create. Your entries are stored on your own device, not with us.</p>
+    <p data-i18n="honest2">Tip: add this page to your home screen (“Add to Home screen” in your browser menu). Then Every-Soft sits on your phone like an app, and your tools are one tap away. Please note: if you delete your browser data or change phones, entries stored only on the device can be lost – most tools can export a backup file.</p>
+    <button id="installBtn" type="button" data-i18n="install">📲 Add Every-Soft to my home screen</button>
+  </div>
+
+  <section class="donate">
+    <h2 data-i18n="donateTitle">☕ Like a tool?</h2>
+    <p data-i18n="donateText">Every-Soft is free and stays free. If a little helper made your day easier, a small donation keeps the stone rolling – only if you like, never a must.</p>
+    <a class="donate-btn" href="https://www.paypal.me/MLehnen611" target="_blank" rel="noopener" data-i18n="donateBtn">Donate via PayPal</a>
+  </section>
+</main>
+
+<footer>
+  <div>Every-Soft · <span data-i18n="footerFree">Free little tools for everyone</span> · <span class="berg">Immer den Berg hoch.</span></div>
+  <div><a href="https://github.com/Every-Soft" target="_blank" rel="noopener">GitHub</a> · <span data-i18n="footerMit">Open source (MIT)</span></div>
+</footer>
+
+<script>
+"use strict";
+/* ---------------------------------------------------------------
+   Every-Soft homepage. To add a future tool, add ONE entry here:
+   name, icon, url, repo and a short description per language.
+   --------------------------------------------------------------- */
+const TOOLS = [
+  { name:"myApp", icon:"📅", repo:"myapp-daily-routines", url:"https://every-soft.github.io/myapp-daily-routines/",
+    desc:{en:"Plan your day – morning, midday, evening. Routines without the fuss.",
+          de:"Plane deinen Tag – morgens, mittags, abends. Routinen ohne Schnickschnack.",
+          es:"Planifica tu día: mañana, mediodía y noche. Rutinas sin complicaciones.",
+          fr:"Planifie ta journée : matin, midi, soir. Des routines sans fioritures.",
+          it:"Pianifica la giornata: mattina, mezzogiorno, sera. Routine senza fronzoli.",
+          zh:"规划你的一天——早上、中午、晚上。简单实用的日常安排。",
+          hi:"अपना दिन तय करें — सुबह, दोपहर, शाम। बिना झंझट की दिनचर्या।",
+          ru:"Планируйте день: утро, день, вечер. Рутина без лишнего."} },
+  { name:"myOpenings", icon:"♟️", repo:"myopenings", url:"https://every-soft.github.io/myopenings/",
+    desc:{en:"Chess openings at a glance – 160 openings and 815 variations to explore.",
+          de:"Schacheröffnungen auf einen Blick – 160 Eröffnungen und 815 Varianten zum Stöbern.",
+          es:"Aperturas de ajedrez de un vistazo: 160 aperturas y 815 variantes para explorar.",
+          fr:"Les ouvertures d'échecs en un coup d'œil : 160 ouvertures et 815 variantes à explorer.",
+          it:"Aperture di scacchi a colpo d'occhio: 160 aperture e 815 varianti da esplorare.",
+          zh:"一览国际象棋开局——160 种开局、815 个变例，任你探索。",
+          hi:"शतरंज की ओपनिंग एक नज़र में — 160 ओपनिंग और 815 वेरिएशन।",
+          ru:"Шахматные дебюты с одного взгляда: 160 дебютов и 815 вариантов."} },
+  { name:"myFocus", icon:"🎯", repo:"myfocus", url:"https://every-soft.github.io/myfocus/",
+    desc:{en:"A calm focus timer – work in sprints, rest in between.",
+          de:"Ein ruhiger Fokus-Timer – in Etappen arbeiten, dazwischen Pause.",
+          es:"Un temporizador de concentración tranquilo: trabaja por intervalos y descansa entre ellos.",
+          fr:"Un minuteur de concentration tout calme : travaille par sprints, repose-toi entre les deux.",
+          it:"Un timer di concentrazione tranquillo: lavora a sprint, riposa tra uno e l'altro.",
+          zh:"一个安静的专注计时器——分段工作，中间休息。",
+          hi:"शांत फ़ोकस टाइमर — चरणों में काम करें, बीच में आराम करें।",
+          ru:"Спокойный таймер концентрации: работайте отрезками, отдыхайте между ними."} },
+  { name:"myPass", icon:"🔑", repo:"mypass", url:"https://every-soft.github.io/mypass/",
+    desc:{en:"Strong passwords and passphrases, created safely on your device.",
+          de:"Starke Passwörter und Passphrasen, sicher auf deinem Gerät erstellt.",
+          es:"Contraseñas y frases de paso seguras, creadas en tu propio dispositivo.",
+          fr:"Des mots de passe et phrases secrètes solides, créés en sécurité sur ton appareil.",
+          it:"Password e passphrase robuste, create in sicurezza sul tuo dispositivo.",
+          zh:"在你的设备上安全生成强密码和密码短语。",
+          hi:"मज़बूत पासवर्ड और पासफ़्रेज़, आपके डिवाइस पर सुरक्षित रूप से बनाए गए।",
+          ru:"Надёжные пароли и парольные фразы, созданные прямо на вашем устройстве."} },
+  { name:"myFood", icon:"🥗", repo:"myfood", url:"https://every-soft.github.io/myfood/",
+    desc:{en:"See what your food gives you – nutrients as a share of your day.",
+          de:"Sieh, was dein Essen dir gibt – Nährstoffe als Anteil deines Tages.",
+          es:"Mira lo que te aporta tu comida: nutrientes como parte de tu día.",
+          fr:"Vois ce que ton alimentation t'apporte : les nutriments en part de ta journée.",
+          it:"Guarda cosa ti dà il cibo: i nutrienti come parte della tua giornata.",
+          zh:"看看食物为你提供了什么——营养占一天需求的比例。",
+          hi:"देखें आपका खाना आपको क्या देता है — पोषक तत्व आपके दिन के हिस्से के रूप में।",
+          ru:"Посмотрите, что даёт еда: питательные вещества как доля вашего дня."} },
+  { name:"myNotes", icon:"📝", repo:"mynotes", url:"https://every-soft.github.io/mynotes/",
+    desc:{en:"Quick notes that stay yours – no account, no cloud.",
+          de:"Schnelle Notizen, die deine bleiben – kein Konto, keine Cloud.",
+          es:"Notas rápidas que siguen siendo tuyas: sin cuenta, sin nube.",
+          fr:"Des notes rapides qui restent à toi : pas de compte, pas de cloud.",
+          it:"Appunti veloci che restano tuoi: niente account, niente cloud.",
+          zh:"快速记笔记，只属于你——无需账号，没有云端。",
+          hi:"झटपट नोट्स जो आपके ही रहते हैं — न खाता, न क्लाउड।",
+          ru:"Быстрые заметки, которые остаются вашими: без аккаунта и облака."} },
+  { name:"myMoney", icon:"💶", repo:"mymoney", url:"https://every-soft.github.io/mymoney/",
+    desc:{en:"Income and expenses for the month – simple and clear.",
+          de:"Einnahmen und Ausgaben für den Monat – einfach und übersichtlich.",
+          es:"Ingresos y gastos del mes, simples y claros.",
+          fr:"Revenus et dépenses du mois, simples et clairs.",
+          it:"Entrate e spese del mese, semplici e chiare.",
+          zh:"本月的收入和支出——简单明了。",
+          hi:"महीने की आय और खर्च — सरल और स्पष्ट।",
+          ru:"Доходы и расходы за месяц — просто и наглядно."} },
+  { name:"mySleep", icon:"🌙", repo:"mysleep", url:"https://every-soft.github.io/mysleep/",
+    desc:{en:"Note your nights and see your rhythm over time.",
+          de:"Notiere deine Nächte und sieh deinen Rhythmus über die Zeit.",
+          es:"Anota tus noches y observa tu ritmo con el tiempo.",
+          fr:"Note tes nuits et observe ton rythme au fil du temps.",
+          it:"Annota le tue notti e osserva il tuo ritmo nel tempo.",
+          zh:"记录你的夜晚，看看自己的作息规律。",
+          hi:"अपनी रातें नोट करें और समय के साथ अपनी लय देखें।",
+          ru:"Отмечайте свои ночи и следите за ритмом со временем."} },
+  { name:"myQR", icon:"🔲", repo:"myqr", url:"https://every-soft.github.io/myqr/",
+    desc:{en:"Turn any link or text into a QR code, right away.",
+          de:"Mach aus jedem Link oder Text sofort einen QR-Code.",
+          es:"Convierte cualquier enlace o texto en un código QR al instante.",
+          fr:"Transforme n'importe quel lien ou texte en code QR, tout de suite.",
+          it:"Trasforma qualsiasi link o testo in un codice QR, subito.",
+          zh:"把任何链接或文字立刻变成二维码。",
+          hi:"किसी भी लिंक या टेक्स्ट को तुरंत QR कोड में बदलें।",
+          ru:"Превратите любую ссылку или текст в QR-код прямо сейчас."} },
+  { name:"myJson", icon:"{ }", repo:"myjson", url:"https://every-soft.github.io/myjson/",
+    desc:{en:"Format, check and tidy JSON – errors shown with line and column.",
+          de:"JSON formatieren, prüfen und aufräumen – Fehler mit Zeile und Spalte.",
+          es:"Formatea, comprueba y ordena JSON, con errores por línea y columna.",
+          fr:"Formate, vérifie et range du JSON, erreurs avec ligne et colonne.",
+          it:"Formatta, controlla e riordina JSON, errori con riga e colonna.",
+          zh:"格式化、检查和整理 JSON——错误会标出行和列。",
+          hi:"JSON को फ़ॉर्मेट, जाँचें और व्यवस्थित करें — त्रुटियाँ लाइन और कॉलम के साथ।",
+          ru:"Форматируйте и проверяйте JSON — ошибки с указанием строки и столбца."} },
+  { name:"myColors", icon:"🎨", repo:"mycolors", url:"https://every-soft.github.io/mycolors/",
+    desc:{en:"Harmonious colour palettes for your next project.",
+          de:"Harmonische Farbpaletten für dein nächstes Projekt.",
+          es:"Paletas de colores armoniosas para tu próximo proyecto.",
+          fr:"Des palettes de couleurs harmonieuses pour ton prochain projet.",
+          it:"Palette di colori armoniose per il tuo prossimo progetto.",
+          zh:"为你的下一个项目生成和谐的配色方案。",
+          hi:"आपके अगले प्रोजेक्ट के लिए सामंजस्यपूर्ण रंग पैलेट।",
+          ru:"Гармоничные цветовые палитры для вашего следующего проекта."} },
+  { name:"myQuit", icon:"🌱", repo:"myquit", url:"https://every-soft.github.io/myquit/",
+    desc:{en:"Quit step by step – milestones hour by hour, and the money you save.",
+          de:"Schritt für Schritt aufhören – Etappen Stunde für Stunde und dein gespartes Geld.",
+          es:"Déjalo paso a paso: metas hora a hora y el dinero que ahorras.",
+          fr:"Arrête étape par étape : des jalons heure par heure, et l'argent économisé.",
+          it:"Smetti passo dopo passo: tappe ora dopo ora e i soldi risparmiati.",
+          zh:"一步一步戒掉——逐小时的里程碑，还有你省下的钱。",
+          hi:"कदम दर कदम छोड़ें — घंटे-दर-घंटे पड़ाव, और बचा हुआ पैसा।",
+          ru:"Бросайте шаг за шагом: этапы час за часом и сэкономленные деньги."} }
+];
+
+const I18N = {
+  en:{tagline:"Free little tools for everyone.",
+      subline:"Twelve small helpers for your day – no account, no download, no fuss. Tap one and it just runs, right here in your browser.",
+      badgeFree:"Free",badgeAccount:"No account",badgeOffline:"Works offline",badgeData:"Your data stays on your device",
+      toolsTitle:"Your little helpers",toolsNote:"Only the essentials, nothing more. Pick a tool, tap Open, done.",
+      open:"Open",github:"GitHub",
+      whyTitle:"Small tools, honestly made",
+      why1Title:"Only the essentials",why1:"Every tool does one thing well. No clutter, no menus inside menus – just the part you actually need.",
+      why2Title:"Yours stays yours",why2:"No account and no server watching you. What you enter stays on your device, in your browser.",
+      why3Title:"One step at a time",why3:"Built piece by piece, tool by tool – and more are on the way. The stone keeps rolling uphill.",
+      honest1:"All tools are free and run right in your browser – nothing to install, no account to create. Your entries are stored on your own device, not with us.",
+      honest2:"Tip: add this page to your home screen (“Add to Home screen” in your browser menu). Then Every-Soft sits on your phone like an app, and your tools are one tap away. Please note: if you delete your browser data or change phones, entries stored only on the device can be lost – most tools can export a backup file.",
+      install:"📲 Add Every-Soft to my home screen",
+      donateTitle:"☕ Like a tool?",
+      donateText:"Every-Soft is free and stays free. If a little helper made your day easier, a small donation keeps the stone rolling – only if you like, never a must.",
+      donateBtn:"Donate via PayPal",footerFree:"Free little tools for everyone",footerMit:"Open source (MIT)"},
+  de:{tagline:"Kostenlose kleine Tools für alle.",
+      subline:"Zwölf kleine Helfer für deinen Tag – kein Konto, kein Download, kein Theater. Antippen, und es läuft, direkt hier im Browser.",
+      badgeFree:"Kostenlos",badgeAccount:"Kein Konto",badgeOffline:"Geht auch offline",badgeData:"Deine Daten bleiben auf deinem Gerät",
+      toolsTitle:"Deine kleinen Helfer",toolsNote:"Nur das Wesentliche, sonst nichts. Tool aussuchen, auf Öffnen tippen, fertig.",
+      open:"Öffnen",github:"GitHub",
+      whyTitle:"Kleine Tools, ehrlich gemacht",
+      why1Title:"Nur das Wesentliche",why1:"Jedes Tool macht eine Sache gut. Kein Schnickschnack, keine Menüs in Menüs – nur der Teil, den du wirklich brauchst.",
+      why2Title:"Deins bleibt deins",why2:"Kein Konto und kein Server, der zuschaut. Was du einträgst, bleibt auf deinem Gerät, in deinem Browser.",
+      why3Title:"Ein Schritt nach dem anderen",why3:"Stück für Stück gebaut, Tool für Tool – und es kommt noch mehr. Der Stein rollt weiter den Berg hoch.",
+      honest1:"Alle Tools sind kostenlos und laufen direkt im Browser – nichts zu installieren, kein Konto anzulegen. Deine Einträge werden auf deinem eigenen Gerät gespeichert, nicht bei uns.",
+      honest2:"Tipp: Lege diese Seite auf deinen Startbildschirm („Zum Startbildschirm hinzufügen“ im Browser-Menü). Dann sitzt Every-Soft wie eine App auf deinem Handy, und deine Tools sind einen Fingertipp entfernt. Bitte beachte: Wenn du deine Browserdaten löschst oder das Handy wechselst, können nur auf dem Gerät gespeicherte Einträge verloren gehen – die meisten Tools können eine Sicherungsdatei exportieren.",
+      install:"📲 Every-Soft auf meinen Startbildschirm",
+      donateTitle:"☕ Gefällt dir ein Tool?",
+      donateText:"Every-Soft ist kostenlos und bleibt es. Wenn ein kleiner Helfer deinen Tag leichter gemacht hat, hält eine kleine Spende den Stein am Rollen – nur wenn du magst, niemals ein Muss.",
+      donateBtn:"Über PayPal spenden",footerFree:"Kostenlose kleine Tools für alle",footerMit:"Open Source (MIT)"},
+  es:{tagline:"Pequeñas herramientas gratuitas para todos.",
+      subline:"Doce pequeños ayudantes para tu día: sin cuenta, sin descargas, sin líos. Toca uno y funciona, aquí mismo en tu navegador.",
+      badgeFree:"Gratis",badgeAccount:"Sin cuenta",badgeOffline:"Funciona sin conexión",badgeData:"Tus datos quedan en tu dispositivo",
+      toolsTitle:"Tus pequeños ayudantes",toolsNote:"Solo lo esencial, nada más. Elige una herramienta, toca Abrir y listo.",
+      open:"Abrir",github:"GitHub",
+      whyTitle:"Herramientas pequeñas, hechas con honestidad",
+      why1Title:"Solo lo esencial",why1:"Cada herramienta hace una cosa bien. Sin adornos ni menús dentro de menús: solo la parte que de verdad necesitas.",
+      why2Title:"Lo tuyo sigue siendo tuyo",why2:"Sin cuenta y sin un servidor mirándote. Lo que escribes queda en tu dispositivo, en tu navegador.",
+      why3Title:"Paso a paso",why3:"Construido pieza a pieza, herramienta a herramienta, y vienen más. La piedra sigue subiendo la montaña.",
+      honest1:"Todas las herramientas son gratuitas y funcionan en tu navegador: nada que instalar, ninguna cuenta que crear. Tus datos se guardan en tu propio dispositivo, no con nosotros.",
+      honest2:"Consejo: añade esta página a tu pantalla de inicio («Añadir a pantalla de inicio» en el menú del navegador). Así Every-Soft estará en tu móvil como una app, a un toque de distancia. Ten en cuenta: si borras los datos del navegador o cambias de móvil, los datos guardados solo en el dispositivo pueden perderse; la mayoría de herramientas pueden exportar una copia de seguridad.",
+      install:"📲 Añadir Every-Soft a mi pantalla de inicio",
+      donateTitle:"☕ ¿Te gusta una herramienta?",
+      donateText:"Every-Soft es gratis y seguirá siéndolo. Si un pequeño ayudante te hizo el día más fácil, una pequeña donación mantiene la piedra rodando: solo si quieres, nunca una obligación.",
+      donateBtn:"Donar con PayPal",footerFree:"Pequeñas herramientas gratuitas para todos",footerMit:"Código abierto (MIT)"},
+  fr:{tagline:"De petits outils gratuits pour tout le monde.",
+      subline:"Douze petits aides pour ta journée : pas de compte, pas de téléchargement, pas de chichi. Touche-en un et ça marche, ici même dans ton navigateur.",
+      badgeFree:"Gratuit",badgeAccount:"Sans compte",badgeOffline:"Marche hors ligne",badgeData:"Tes données restent sur ton appareil",
+      toolsTitle:"Tes petits aides",toolsNote:"Seulement l'essentiel, rien de plus. Choisis un outil, touche Ouvrir, c'est fait.",
+      open:"Ouvrir",github:"GitHub",
+      whyTitle:"De petits outils, faits honnêtement",
+      why1Title:"Seulement l'essentiel",why1:"Chaque outil fait une chose, et bien. Pas de fioritures, pas de menus dans les menus : juste la partie dont tu as vraiment besoin.",
+      why2Title:"Ce qui est à toi reste à toi",why2:"Pas de compte, pas de serveur qui te regarde. Ce que tu saisis reste sur ton appareil, dans ton navigateur.",
+      why3Title:"Un pas après l'autre",why3:"Construit pièce par pièce, outil par outil – et d'autres arrivent. La pierre continue de monter.",
+      honest1:"Tous les outils sont gratuits et tournent dans ton navigateur : rien à installer, aucun compte à créer. Tes données sont stockées sur ton propre appareil, pas chez nous.",
+      honest2:"Astuce : ajoute cette page à ton écran d'accueil (« Ajouter à l'écran d'accueil » dans le menu du navigateur). Every-Soft sera alors sur ton téléphone comme une application, à un toucher de distance. Attention : si tu effaces les données du navigateur ou changes de téléphone, les données stockées uniquement sur l'appareil peuvent être perdues – la plupart des outils peuvent exporter une sauvegarde.",
+      install:"📲 Ajouter Every-Soft à mon écran d'accueil",
+      donateTitle:"☕ Un outil te plaît ?",
+      donateText:"Every-Soft est gratuit et le restera. Si un petit aide t'a facilité la journée, un petit don fait continuer la pierre – seulement si tu veux, jamais une obligation.",
+      donateBtn:"Faire un don via PayPal",footerFree:"De petits outils gratuits pour tout le monde",footerMit:"Open source (MIT)"},
+  it:{tagline:"Piccoli strumenti gratuiti per tutti.",
+      subline:"Dodici piccoli aiutanti per la tua giornata: niente account, niente download, niente complicazioni. Tocca uno e funziona, proprio qui nel browser.",
+      badgeFree:"Gratuito",badgeAccount:"Niente account",badgeOffline:"Funziona offline",badgeData:"I tuoi dati restano sul tuo dispositivo",
+      toolsTitle:"I tuoi piccoli aiutanti",toolsNote:"Solo l'essenziale, niente di più. Scegli uno strumento, tocca Apri, fatto.",
+      open:"Apri",github:"GitHub",
+      whyTitle:"Piccoli strumenti, fatti onestamente",
+      why1Title:"Solo l'essenziale",why1:"Ogni strumento fa una cosa bene. Niente fronzoli, niente menu dentro menu: solo la parte che ti serve davvero.",
+      why2Title:"Ciò che è tuo resta tuo",why2:"Niente account e nessun server che ti osserva. Ciò che inserisci resta sul tuo dispositivo, nel tuo browser.",
+      why3Title:"Un passo alla volta",why3:"Costruito pezzo dopo pezzo, strumento dopo strumento – e altri stanno arrivando. La pietra continua a salire.",
+      honest1:"Tutti gli strumenti sono gratuiti e girano nel tuo browser: niente da installare, nessun account da creare. I tuoi dati sono salvati sul tuo dispositivo, non da noi.",
+      honest2:"Consiglio: aggiungi questa pagina alla schermata home («Aggiungi a schermata Home» nel menu del browser). Così Every-Soft sarà sul telefono come un'app, a un tocco di distanza. Attenzione: se cancelli i dati del browser o cambi telefono, i dati salvati solo sul dispositivo possono andare persi – la maggior parte degli strumenti può esportare un backup.",
+      install:"📲 Aggiungi Every-Soft alla mia schermata home",
+      donateTitle:"☕ Ti piace uno strumento?",
+      donateText:"Every-Soft è gratuito e resterà gratuito. Se un piccolo aiutante ti ha reso la giornata più facile, una piccola donazione tiene la pietra in movimento – solo se vuoi, mai un obbligo.",
+      donateBtn:"Dona con PayPal",footerFree:"Piccoli strumenti gratuiti per tutti",footerMit:"Open source (MIT)"},
+  zh:{tagline:"为所有人准备的免费小工具。",
+      subline:"十二个日常小帮手——无需账号，无需下载，没有麻烦。点开一个就能用，就在你的浏览器里。",
+      badgeFree:"免费",badgeAccount:"无需账号",badgeOffline:"可离线使用",badgeData:"你的数据留在你的设备上",
+      toolsTitle:"你的小帮手",toolsNote:"只做最本质的，别无其他。选一个工具，点“打开”，完成。",
+      open:"打开",github:"GitHub",
+      whyTitle:"小工具，诚实制作",
+      why1Title:"只做最本质的",why1:"每个工具只把一件事做好。没有花哨，没有层层菜单——只有你真正需要的部分。",
+      why2Title:"你的还是你的",why2:"没有账号，也没有服务器盯着你。你输入的内容留在你的设备上、你的浏览器里。",
+      why3Title:"一步一步来",why3:"一个工具一个工具地慢慢做出来，之后还会有更多。石头继续往山上滚。",
+      honest1:"所有工具都免费，直接在浏览器里运行——不用安装，不用注册账号。你的记录保存在你自己的设备上，不在我们这里。",
+      honest2:"小提示：把这一页添加到主屏幕（浏览器菜单里的“添加到主屏幕”）。这样 Every-Soft 就像一个应用在你的手机上，工具一键可达。请注意：如果你清除浏览器数据或换手机，只保存在设备上的记录可能会丢失——大多数工具可以导出备份文件。",
+      install:"📲 把 Every-Soft 添加到我的主屏幕",
+      donateTitle:"☕ 喜欢某个工具吗？",
+      donateText:"Every-Soft 是免费的，也会一直免费。如果某个小帮手让你的日子轻松了一点，一点小捐赠能让石头继续滚动——完全自愿，绝不强求。",
+      donateBtn:"通过 PayPal 捐赠",footerFree:"为所有人准备的免费小工具",footerMit:"开源（MIT）"},
+  hi:{tagline:"सबके लिए मुफ़्त छोटे टूल।",
+      subline:"आपके दिन के लिए बारह छोटे सहायक — न खाता, न डाउनलोड, न झंझट। एक को छुएं और वह चल पड़ेगा, यहीं आपके ब्राउज़र में।",
+      badgeFree:"मुफ़्त",badgeAccount:"खाता नहीं",badgeOffline:"ऑफ़लाइन भी चलता है",badgeData:"आपका डेटा आपके डिवाइस पर रहता है",
+      toolsTitle:"आपके छोटे सहायक",toolsNote:"सिर्फ़ ज़रूरी चीज़, और कुछ नहीं। टूल चुनें, खोलें दबाएं, हो गया।",
+      open:"खोलें",github:"GitHub",
+      whyTitle:"छोटे टूल, ईमानदारी से बनाए गए",
+      why1Title:"सिर्फ़ ज़रूरी चीज़",why1:"हर टूल एक काम अच्छे से करता है। न सजावट, न मेनू के अंदर मेनू — सिर्फ़ वह हिस्सा जिसकी आपको सच में ज़रूरत है।",
+      why2Title:"आपका, आपका ही रहता है",why2:"न खाता, न कोई सर्वर आपको देख रहा है। जो आप लिखते हैं, वह आपके डिवाइस पर, आपके ब्राउज़र में रहता है।",
+      why3Title:"एक-एक कदम",why3:"टुकड़ा-टुकड़ा, टूल-दर-टूल बनाया गया — और आगे और भी आएंगे। पत्थर पहाड़ पर चढ़ता रहता है।",
+      honest1:"सभी टूल मुफ़्त हैं और आपके ब्राउज़र में चलते हैं — कुछ इंस्टॉल नहीं करना, कोई खाता नहीं बनाना। आपकी प्रविष्टियाँ आपके अपने डिवाइस पर रहती हैं, हमारे पास नहीं।",
+      honest2:"सुझाव: इस पेज को अपनी होम स्क्रीन पर जोड़ें (ब्राउज़र मेनू में «होम स्क्रीन पर जोड़ें»)। फिर Every-Soft आपके फ़ोन पर किसी ऐप की तरह रहेगा, और टूल एक छुअन की दूरी पर होंगे। कृपया ध्यान दें: यदि आप ब्राउज़र डेटा मिटाते हैं या फ़ोन बदलते हैं, तो केवल डिवाइस पर रखी प्रविष्टियाँ खो सकती हैं — अधिकांश टूल बैकअप फ़ाइल निर्यात कर सकते हैं।",
+      install:"📲 Every-Soft को मेरी होम स्क्रीन पर जोड़ें",
+      donateTitle:"☕ कोई टूल पसंद आया?",
+      donateText:"Every-Soft मुफ़्त है और मुफ़्त रहेगा। यदि किसी छोटे सहायक ने आपका दिन आसान बनाया, तो छोटा दान पत्थर को आगे बढ़ाता है — केवल यदि आप चाहें, कभी मजबूरी नहीं।",
+      donateBtn:"PayPal से दान करें",footerFree:"सबके लिए मुफ़्त छोटे टूल",footerMit:"ओपन सोर्स (MIT)"},
+  ru:{tagline:"Бесплатные маленькие инструменты для всех.",
+      subline:"Двенадцать маленьких помощников на каждый день: без аккаунта, без загрузок, без суеты. Нажмите на один — и он работает, прямо здесь, в браузере.",
+      badgeFree:"Бесплатно",badgeAccount:"Без аккаунта",badgeOffline:"Работает офлайн",badgeData:"Ваши данные остаются на вашем устройстве",
+      toolsTitle:"Ваши маленькие помощники",toolsNote:"Только самое нужное, ничего лишнего. Выберите инструмент, нажмите «Открыть» — готово.",
+      open:"Открыть",github:"GitHub",
+      whyTitle:"Маленькие инструменты, сделанные честно",
+      why1Title:"Только самое нужное",why1:"Каждый инструмент делает одно дело хорошо. Без украшательств и меню внутри меню — только то, что вам действительно нужно.",
+      why2Title:"Ваше остаётся вашим",why2:"Никакого аккаунта и никакого сервера, который за вами следит. Что вы вводите, остаётся на вашем устройстве, в вашем браузере.",
+      why3Title:"Шаг за шагом",why3:"Собирается по кусочкам, инструмент за инструментом — и будут ещё. Камень продолжает катиться в гору.",
+      honest1:"Все инструменты бесплатны и работают прямо в браузере: ничего устанавливать, никакого аккаунта создавать. Ваши записи хранятся на вашем собственном устройстве, а не у нас.",
+      honest2:"Совет: добавьте эту страницу на главный экран («Добавить на главный экран» в меню браузера). Тогда Every-Soft будет на телефоне как приложение, а инструменты — в одном нажатии. Обратите внимание: если вы удалите данные браузера или смените телефон, записи, хранящиеся только на устройстве, могут потеряться — большинство инструментов умеют экспортировать резервную копию.",
+      install:"📲 Добавить Every-Soft на главный экран",
+      donateTitle:"☕ Понравился инструмент?",
+      donateText:"Every-Soft бесплатен и останется бесплатным. Если маленький помощник облегчил ваш день, небольшое пожертвование поможет камню катиться дальше — только если хотите, никогда по обязанности.",
+      donateBtn:"Пожертвовать через PayPal",footerFree:"Бесплатные маленькие инструменты для всех",footerMit:"Открытый исходный код (MIT)"}
+};
+
+let lang = "en";
+try {
+  const saved = localStorage.getItem("everysoft-lang");
+  if (saved && I18N[saved]) lang = saved;
+  else {
+    const nav = (navigator.language || "en").slice(0,2).toLowerCase();
+    if (I18N[nav]) lang = nav;
+  }
+} catch (e) { /* localStorage unavailable: stay with English */ }
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function prettyName(name){
+  return name.startsWith("my")
+    ? '<span class="my">my</span>' + esc(name.slice(2))
+    : esc(name);
+}
+function render(){
+  const t = I18N[lang] || I18N.en;
+  document.documentElement.lang = lang;
+  document.getElementById("lang").value = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (t[key]) el.textContent = t[key];
+  });
+  document.getElementById("tools").innerHTML = TOOLS.map(tool =>
+    '<article class="tool">' +
+      '<div class="icon" aria-hidden="true">' + esc(tool.icon) + '</div>' +
+      '<h3>' + prettyName(tool.name) + '</h3>' +
+      '<p>' + esc(tool.desc[lang] || tool.desc.en) + '</p>' +
+      '<div class="actions">' +
+        '<a class="open" href="' + esc(tool.url) + '">' + esc(t.open) + ' →</a>' +
+        '<a class="gh" href="https://github.com/Every-Soft/' + esc(tool.repo) + '" target="_blank" rel="noopener">' + esc(t.github) + '</a>' +
+      '</div>' +
+    '</article>'
+  ).join("");
+}
+document.getElementById("lang").addEventListener("change", e => {
+  lang = e.target.value;
+  try { localStorage.setItem("everysoft-lang", lang); } catch (err) {}
+  render();
+});
+render();
+
+/* Install prompt (PWA) */
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById("installBtn").style.display = "inline-block";
+});
+document.getElementById("installBtn").addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById("installBtn").style.display = "none";
+});
+window.addEventListener("appinstalled", () => {
+  document.getElementById("installBtn").style.display = "none";
+});
+
+/* Offline after first load */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
