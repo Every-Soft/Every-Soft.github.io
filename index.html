@@ -508,7 +508,7 @@ function render(){
       '<h3>' + prettyName(tool.name) + '</h3>' +
       '<p>' + esc(tool.desc[lang] || tool.desc.en) + '</p>' +
       '<div class="actions">' +
-        '<a class="open" href="' + esc(tool.url) + '">' + esc(t.open) + ' →</a>' +
+        '<a class="open" href="' + esc(tool.url) + '" data-goatcounter-click="open-' + esc(tool.repo) + '" data-goatcounter-title="Open ' + esc(tool.name) + '">' + esc(t.open) + ' →</a>' +
         '<a class="gh" href="https://github.com/Every-Soft/' + esc(tool.repo) + '" target="_blank" rel="noopener">' + esc(t.github) + '</a>' +
       '</div>' +
     '</article>'
@@ -546,5 +546,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<script data-goatcounter="https://everysoft.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
