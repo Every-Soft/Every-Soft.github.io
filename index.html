@@ -11,8 +11,15 @@
 <meta property="og:title" content="Every-Soft – Free little tools for everyone">
 <meta property="og:description" content="Many small free helpers that run right in your browser. No account, no download, your data stays on your device. Immer den Berg hoch.">
 <meta property="og:url" content="https://every-soft.github.io/">
-<meta property="og:image" content="https://every-soft.github.io/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://every-soft.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Every-Soft – Free little tools for everyone. Immer den Berg hoch.">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Every-Soft – Free little tools for everyone">
+<meta name="twitter:description" content="Many small free helpers that run right in your browser. No account, no download, your data stays on your device. Immer den Berg hoch.">
+<meta name="twitter:image" content="https://every-soft.github.io/og-image.png">
 <meta name="theme-color" content="#101820">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -235,6 +242,16 @@
     .tool{transition:none}
     .tool:hover{transform:none}
   }
+
+  .preview{height:86px;border-radius:12px;margin-bottom:12px;display:flex;align-items:center;gap:14px;padding:12px 14px;background:linear-gradient(135deg,var(--card2),#13202f);border:1px solid var(--border);overflow:hidden}
+  .preview .picon{font-size:40px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+  .preview .bars{flex:1;display:grid;gap:7px}
+  .preview .bars i{display:block;height:9px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--orange));opacity:.85}
+  .preview .bars i:nth-child(2){width:72%}.preview .bars i:nth-child(3){width:48%}
+  .share{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:28px auto 4px;max-width:760px}
+  .share span{color:var(--muted);font-weight:600}
+  .share a,.share button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:99px;padding:9px 16px;text-decoration:none;font:inherit;font-weight:600;cursor:pointer}
+  .share a:hover,.share button:hover{border-color:var(--teal2)}
 </style>
 </head>
 <body>
@@ -348,6 +365,13 @@
   </div>
 </div>
 
+<section class="share" aria-label="Every-Soft teilen">
+  <span id="shareLabel">Every-Soft weiterempfehlen:</span>
+  <a id="shareWhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+  <a id="shareTelegram" target="_blank" rel="noopener">Telegram</a>
+  <a id="shareX" target="_blank" rel="noopener">X</a>
+  <button id="shareCopy" type="button">Link kopieren</button>
+</section>
 <footer>
   <div>Every-Soft · <span data-i18n="footerFree">Free little tools for everyone</span> · <span class="berg">Immer den Berg hoch.</span></div>
   <div><a href="https://github.com/Every-Soft" target="_blank" rel="noopener">GitHub</a> · <span data-i18n="footerMit">Open source (MIT)</span></div>
@@ -663,7 +687,7 @@ function render(){
   });
   document.getElementById("tools").innerHTML = TOOLS.map(tool =>
     '<article class="tool">' +
-      '<div class="icon" aria-hidden="true">' + esc(tool.icon) + '</div>' +
+      '<div class="preview" aria-hidden="true"><span class="picon">' + esc(tool.icon) + '</span><span class="bars"><i></i><i></i><i></i></span></div>' +
       '<h3>' + prettyName(tool.name) + '</h3>' +
       '<p>' + esc(tool.desc[lang] || tool.desc.en) + '</p>' +
       '<div class="actions">' +
@@ -822,5 +846,25 @@ if ("serviceWorker" in navigator) {
 </script>
 <script data-goatcounter="https://everysoft.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var url="https://every-soft.github.io/";
+  var text="Every-Soft – viele kleine kostenlose Helfer im Browser, kein Konto, Daten bleiben auf deinem Gerät. Immer den Berg hoch.";
+  var labels={de:["Every-Soft weiterempfehlen:","Link kopieren","Link kopiert ✓"],en:["Share Every-Soft:","Copy link","Link copied ✓"],es:["Comparte Every-Soft:","Copiar enlace","Enlace copiado ✓"],fr:["Partager Every-Soft :","Copier le lien","Lien copié ✓"],it:["Condividi Every-Soft:","Copia link","Link copiato ✓"],zh:["分享 Every-Soft：","复制链接","链接已复制 ✓"],hi:["Every-Soft साझा करें:","लिंक कॉपी करें","लिंक कॉपी हुआ ✓"],ru:["Поделиться Every-Soft:","Копировать ссылку","Ссылка скопирована ✓"]};
+  function L(){var l=(document.documentElement.lang||"de").slice(0,2);return labels[l]||labels.en;}
+  function paint(){var t=L();document.getElementById("shareLabel").textContent=t[0];var b=document.getElementById("shareCopy");if(!b.dataset.done)b.textContent=t[1];}
+  document.getElementById("shareWhatsApp").href="https://wa.me/?text="+encodeURIComponent(text+" "+url);
+  document.getElementById("shareTelegram").href="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(text);
+  document.getElementById("shareX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(url);
+  document.getElementById("shareCopy").addEventListener("click",function(){
+    var b=this;
+    function done(){b.dataset.done="1";b.textContent=L()[2];setTimeout(function(){delete b.dataset.done;paint();},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(done);}
+    else{var i=document.createElement("input");i.value=url;document.body.appendChild(i);i.select();try{document.execCommand("copy");}catch(e){}i.remove();done();}
+  });
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  paint();
+})();
+</script>
 </body>
 </html>

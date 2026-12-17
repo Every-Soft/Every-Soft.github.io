@@ -2,7 +2,7 @@
 /* Every-Soft homepage service worker: cache the page itself so it
    opens offline after the first visit. The tools live on their own
    pages and are not cached here. */
-const CACHE = "every-soft-homepage-v1";
+const CACHE = "every-soft-homepage-v2";
 const ASSETS = [
   ".",
   "index.html",
