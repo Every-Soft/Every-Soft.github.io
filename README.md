@@ -6,7 +6,7 @@ This is the homepage of [Every-Soft](https://every-soft.github.io/): one simple 
 
 ## The tools
 
-- [myApp – Daily Routines](https://every-soft.github.io/myapp-daily-routines/) – plan your day
+- [myRoutines](https://every-soft.github.io/myroutines/) – your own routines, today's plan, tick it off
 - [myOpenings](https://every-soft.github.io/myopenings/) – chess openings at a glance
 - [myFocus](https://every-soft.github.io/myfocus/) – a calm focus timer
 - [myPass](https://every-soft.github.io/mypass/) – strong passwords and passphrases
