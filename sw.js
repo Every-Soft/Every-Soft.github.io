@@ -1,14 +1,17 @@
 "use strict";
+
 /* Every-Soft homepage service worker: cache the page itself so it
    opens offline after the first visit. The tools live on their own
    pages and are not cached here. */
-const CACHE = "every-soft-homepage-v2";
+
+const CACHE = "every-soft-homepage-v3";
+
 const ASSETS = [
   ".",
   "index.html",
   "manifest.webmanifest",
   "icon-192.png",
-  "icon-512.png"
+  "icon-512.png",
 ];
 
 self.addEventListener("install", event => {
@@ -32,6 +35,7 @@ self.addEventListener("fetch", event => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(cached => {
       const network = fetch(req).then(res => {
@@ -41,6 +45,7 @@ self.addEventListener("fetch", event => {
         }
         return res;
       }).catch(() => cached);
+
       /* Page itself: network first so updates arrive; assets: cache first. */
       const isPage = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("index.html");
       return isPage ? network.then(res => res || cached) : (cached || network);
